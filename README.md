@@ -157,6 +157,20 @@ Other test programs I have used to get better accuracy.
 * [WS-Test-Suite](https://github.com/asiekierka/ws-test-suite) - Lots of small tests.
 * [RTC Test](https://forums.nesdev.org/viewtopic.php?t=21513) Tests the RTC in certain cartridges.
 
+## Build from source
+
+In a [BlocksDS](https://blocksds.skylyrac.net/docs/) environment, clone the
+repository with its nested submodules and run the same build as CI:
+
+```sh
+git clone --recurse-submodules https://github.com/FluBBaOfWard/NitroSwan.git
+cd NitroSwan
+make
+```
+
+For an existing clone, run `git submodule update --init --recursive` before
+`make`. The build writes `NitroSwan.nds` in the repository root.
+
 ## Credits
 
 ```text
@@ -180,17 +194,3 @@ Fredrik Ahlström
 <https://www.github.com/FluBBaOfWard>
 
 X/Twitter @TheRealFluBBa
-
-## Build from source
-
-In a [BlocksDS](https://blocksds.skylyrac.net/docs/) environment, clone the
-repository with its nested submodules and run the same build as CI:
-
-```sh
-git clone --recurse-submodules https://github.com/FluBBaOfWard/NitroSwan.git
-cd NitroSwan
-make
-```
-
-For an existing clone, run `git submodule update --init --recursive` before
-`make`. The build writes `NitroSwan.nds` in the repository root.
