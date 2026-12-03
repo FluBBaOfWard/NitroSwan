@@ -5,6 +5,20 @@
 This is a Bandai WonderSwan (Color/Crystal) & Benesse PocketChallenge V2
  emulator for the Nintendo DS(i)/3DS.
 
+## Build from source
+
+In a [BlocksDS](https://blocksds.skylyrac.net/docs/) environment, clone the
+repository with its nested submodules and run the same build as CI:
+
+```sh
+git clone --recurse-submodules https://github.com/FluBBaOfWard/NitroSwan.git
+cd NitroSwan
+make
+```
+
+For an existing clone, run `git submodule update --init --recursive` before
+`make`. The build writes `NitroSwan.nds` in the repository root.
+
 ## How to use
 
 1. Create a folder named "nitroswan" in either the root of your flash card or
