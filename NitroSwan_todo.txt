@@ -124,12 +124,15 @@ Needs Large (256kB) SRAM:
 	WonderWitch
 
 Needs RTC:
-	Dicing Knight.
 	Dokodemo Hamster 3 - O Dekake Saffron
-	Inu yasha
+	Inuyasha - Kagome no Sengoku Nikki
+	WonderWitch bios
+Header says RTC:
+	Dicing Knight.
+	From TV Animation One Piece - Treasure Wars 2 - Buggy Land e Youkoso.
 	Judgement Silversword Rebirth Edition
+	Robot Works
 	Tenori-On
-	WonderWitch
 
 Games which enable NMI:
 	Cardcaptor Sakura, shows message.

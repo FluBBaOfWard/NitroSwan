@@ -40,7 +40,6 @@ void applyConfigData(void) {
 	gPaletteBank  = cfg.palette;
 	gGammaValue   = cfg.gammaValue & 0xF;
 	gContrastValue = (cfg.gammaValue >> 4) & 0xF;
-	sleepTime     = cfg.sleepTime;
 	joyCfg        = (joyCfg & ~0x400) | ((cfg.controller & 1) << 10);
 	joyMapping    = (joyMapping & ~1) | ((cfg.controller & 2) >> 1);
 	gMachineSet   = (cfg.machine >> 1) & 0x7;
@@ -61,7 +60,6 @@ void updateConfigData(void) {
 	cfg.config      = (gBorderEnable & 1) ^ 1;
 	cfg.palette     = gPaletteBank;
 	cfg.gammaValue  = (gGammaValue & 0xF) | (gContrastValue << 4);
-	cfg.sleepTime   = sleepTime;
 	cfg.controller  = ((joyCfg >> 10) & 1) | (joyMapping & 1) << 1;
 	cfg.machine     = (gMachineSet & 7) << 1;
 	strlcpy(cfg.currentPath, currentDir, sizeof(cfg.currentPath));
@@ -72,7 +70,6 @@ void initSettings() {
 	memset(&cfg, 0, sizeof(ConfigData));
 	cfg.emuSettings = AUTOPAUSE_EMULATION | AUTOLOAD_NVRAM | AUTOSLEEP_OFF | ENABLE_HEADPHONES | ALLOW_REFRESH_CHG;
 	cfg.gammaValue = 0x30;
-	cfg.sleepTime = 60*60*5;
 	cfg.birthYear[0] = 0x19;
 	cfg.birthYear[1] = 0x99;
 	cfg.birthMonth = bin2BCD(PersonalData->birthMonth);
@@ -211,7 +208,7 @@ int saveSettings() {
 	return result;
 }
 
-static void loadFlashMem() {
+static void loadFlashMem(bool silent) {
 	FILE *flashFile;
 	char flashName[FILENAME_MAX_LENGTH];
 	int saveSize = gRomSize;
@@ -230,14 +227,14 @@ static void loadFlashMem() {
 		fclose(flashFile);
 		infoOutput("Loaded Flash.");
 	}
-	else {
+	else if (!silent) {
 		infoOutput("Couldn't open Flash file:");
 		infoOutput(flashName);
 	}
 }
 
 void loadNVRAM() {
-	loadFlashMem();
+	loadFlashMem(true);
 	FILE *wssFile;
 	char nvRamName[FILENAME_MAX_LENGTH];
 	int saveSize = 0;
@@ -346,7 +343,7 @@ void saveNVRAM() {
 }
 
 void loadState() {
-	loadDeviceState(folderName);
+	loadDeviceState(folderName, false);
 }
 
 void saveState() {
@@ -522,7 +519,7 @@ bool loadGame(const char *gameName) {
 				loadNVRAM();
 			}
 			if (emuSettings & AUTOLOAD_STATE) {
-				loadState();
+				loadDeviceState(folderName, true);
 			}
 			powerIsOn = true;
 			closeMenu();

@@ -128,7 +128,7 @@ joyDefaultMap:
 	mov r3,r4					;@ For A/B auto fire.
 		ldr r1,=frameTotal
 		ldr r1,[r1]
-		movs r1,r1,lsr#2		;@ C=frame&2 (autofire alternates every 4:th frame)
+		movs r1,r1,lsr#2		;@ C=frame&2 (autofire alternates every other frame)
 		ldr r2,joyCfg
 		andcs r3,r3,r2
 		tstcs r3,r3,lsr#10		;@ NDS L?
@@ -218,7 +218,7 @@ pcv2Joypad:
 	orrne r0,r0,#PCV2_KEY_CLEAR	;@ PCV2 Clear
 	tst r4,#KEY_B				;@ NDS B
 	orrne r0,r0,#PCV2_KEY_CIRCLE	;@ PCV2 Circle
-	ldr r1,=0x2222
+	ldr r1,=0x2222				;@ Pin strap bit#1
 	orr r0,r0,r1
 
 	ldr spxptr,=sphinx0

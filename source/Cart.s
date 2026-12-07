@@ -59,6 +59,8 @@ ROM_Space:
 //	.incbin "wsroms/WonderWitch [FreyaOS 1.2.0].ws"
 //	.incbin "wsroms/WSCpuTest.wsc"
 //	.incbin "wsroms/XI Little (Japan).wsc"
+//	.incbin "wsroms/Test suite/mono/rtc/mapper.ws"
+//	.incbin "wsroms/RTC test/ws-rtc-test.wsc"
 ROM_SpaceEnd:
 WS_BIOS_INTERNAL:
 	.incbin "wsroms/boot.rom"
