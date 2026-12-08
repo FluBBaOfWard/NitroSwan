@@ -18,7 +18,7 @@
 #include "WSCBottom.h"
 #include "SCBottom.h"
 
-#define EMUVERSION "V0.7.8 2026-12-07"
+#define EMUVERSION "V0.7.8 2026-12-08"
 
 void hacksInit(void);
 
