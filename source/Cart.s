@@ -109,6 +109,7 @@ loadCart: 					;@ Called from C:
 ;@----------------------------------------------------------------------------
 	stmfd sp!,{r4-r11,lr}
 
+	bl gfxStopFrameTransfers
 	bl wsCartReset
 
 	ldr v30ptr,=V30OpTable

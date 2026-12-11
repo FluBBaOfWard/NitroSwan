@@ -11,6 +11,7 @@
 #include "Sphinx/Sphinx.i"
 
 #define ALLOW_REFRESH_CHG	(1<<19)
+#define FRAME_WAITING_FOR_RESET_OUTPUT 2
 
 	.global gFlicker
 	.global gTwitch
@@ -25,6 +26,7 @@
 
 	.global gfxInit
 	.global gfxReset
+	.global gfxStopFrameTransfers
 	.global monoPalInit
 	.global paletteInit
 	.global paletteTxAll
@@ -100,6 +102,16 @@ dispLutLoop:
 	ldmfd sp!,{pc}
 
 ;@----------------------------------------------------------------------------
+gfxStopFrameTransfers:
+	.type gfxStopFrameTransfers STT_FUNC
+	;@ Publish the guard first so an intervening VBlank cannot re-arm DMA.
+	mov r0,#FRAME_WAITING_FOR_RESET_OUTPUT
+	strb r0,frameDone
+	mov r0,#REG_BASE
+	strh r0,[r0,#REG_DMA0CNT_H]
+	strh r0,[r0,#REG_DMA3CNT_H]
+	bx lr
+
 gfxReset:					;@ Called with CPU reset
 ;@----------------------------------------------------------------------------
 	stmfd sp!,{r4,r5,lr}
@@ -540,6 +552,9 @@ vblIrqHandler:
 ;@----------------------------------------------------------------------------
 	stmfd sp!,{r4-r6,lr}
 	bl calculateFPS
+	ldrb r0,frameDone
+	cmp r0,#FRAME_WAITING_FOR_RESET_OUTPUT
+	beq nothingNew				;@ Keep scanning keys until gfxEndFrame rotates fresh buffers.
 
 	mov r6,#REG_BASE
 	strh r6,[r6,#REG_DMA0CNT_H]	;@ DMA0 stop
